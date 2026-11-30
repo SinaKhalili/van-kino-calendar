@@ -465,7 +465,7 @@ function App() {
 
   const resolveEventUrl = (event: CalendarInstance) => {
     const fallbackMatch = event.title.match(/href="([^"]+)">\s*More Info/);
-    return event.moreInfoUrl || fallbackMatch?.[1] || null;
+    return event.ticketUrl || event.moreInfoUrl || fallbackMatch?.[1] || null;
   };
 
   const renderVenueLink = (event: CalendarInstance, className: string) => {

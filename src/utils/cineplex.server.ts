@@ -17,6 +17,9 @@ interface CineplexSession {
   isSoldOut: boolean;
   auditorium: string;
   ticketingUrl?: string;
+  // Public redirect to cineplex.com with this theatre + showtime preselected.
+  // (ticketingUrl requires the API key, so browsers get a 401.)
+  deeplinkUrl?: string;
 }
 
 interface CineplexExperience {
@@ -145,6 +148,7 @@ export async function fetchCineplexEvents(
                   : "Film",
                 theatre: theatre.slug,
                 moreInfoUrl: `https://www.cineplex.com/movie/${movie.filmUrl}`,
+                ticketUrl: session.deeplinkUrl,
               });
             }
           }

@@ -10,4 +10,6 @@ export interface CalendarInstance {
   theatre: Theatre;
   isViffFestival?: boolean;
   moreInfoUrl?: string;
+  /** Link to this specific showing (e.g. Cineplex session deep link). Not part of the event identity. */
+  ticketUrl?: string;
 }
