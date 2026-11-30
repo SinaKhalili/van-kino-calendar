@@ -12,6 +12,10 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  # puppeteer is a dev-only dependency; skip its ~150MB Chrome download in CI
+  PUPPETEER_SKIP_DOWNLOAD: "true"
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
